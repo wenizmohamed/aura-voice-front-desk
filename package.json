@@ -1,0 +1,19 @@
+{
+  "name": "berwaqa-voice-front-desk",
+  "version": "1.0.0",
+  "description": "BERWAQA Voice Front Desk: a real-time AI voice receptionist built on Twilio Conversation Relay. Answers calls, qualifies enquiries, books discovery calls, takes messages, and hands off to a human with a written summary.",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node test/simulate-call.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "ws": "^8.17.1"
+  }
+}
