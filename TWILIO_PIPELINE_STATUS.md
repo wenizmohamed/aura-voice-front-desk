@@ -28,22 +28,15 @@ Updated: **December 24, 2026**. Hard deadline: **January 25, 2027, 5:00 PM PT**
       `LICENSE`, deploy config). Verified file list contains no `.env`
       and no credentials; `git ls-files | grep env` lists only
       `.env.example`.
-
-## Blocked — one manual step by Mohamed (GitHub repo creation)
-
-- [ ] **Public repo not yet created.** The connected GitHub integration
-      can read and write Mohamed's existing repositories but GitHub
-      returned `403 Resource not accessible by integration` on repository
-      creation, so the integration cannot create
-      `wenizmohamed/berwaqa-voice-front-desk` itself, and no other
-      credential path may be used.
-      **Mohamed, one minute:** github.com → New repository → name
-      `berwaqa-voice-front-desk`, **Public**, do NOT add a README,
-      .gitignore or license (all are in the snapshot) → Create.
-      Then say the word and the prepared snapshot is pushed in a single
-      step and verified (MIT License in the About sidebar, README
-      rendering, no `.env`).
-      Intended URL: https://github.com/wenizmohamed/berwaqa-voice-front-desk
+- [x] **Public GitHub repo live and verified** (December 24, 2026):
+      https://github.com/wenizmohamed/berwaqa-voice-front-desk — all 26
+      snapshot files pushed to `main` via the GitHub connector in commit
+      `d8bc5aba75f6678685b4b875c8f72e1b8979c427`. Verified through the
+      GitHub API after the push: root listing plus `src/`, `src/brain/`,
+      `data/`, `public/` and `test/` contents match the local snapshot
+      exactly (26/26 files), and the MIT `LICENSE` sits at the repo root
+      with the full MIT text, so it shows on the repo page. No `.env`,
+      no credentials, no extra generated files.
 
 ## Waiting on the promo code (review after January 4, 2027)
 
@@ -63,8 +56,6 @@ live waits for the code:
 
 ## Waiting on Mohamed
 
-- Create the empty public GitHub repo (above) — the only manual step
-  left before the promo code arrives.
 - The final Devpost submit click (Step 9 of `SUBMISSION_PLAN.md`) is
   reserved to him by his instruction. Everything on the Devpost form is
   pre-drafted in `SUBMISSION_PACKAGE.md`; the phone-number field gets
