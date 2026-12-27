@@ -1,23 +1,79 @@
 {
-  "$schema":"https://openapi.vercel.sh/vercel.json",
-  "framework":null,
-  "regions":["iad1"],
-  "outputDirectory":"public",
-  "functions":{"api/gateway.js":{"maxDuration":180}},
-  "rewrites":[
-    {"source":"/health","destination":"/api/gateway?operation=health"},
-    {"source":"/voice","destination":"/api/gateway?operation=voice"},
-    {"source":"/voice/:action","destination":"/api/gateway?operation=voice/:action"},
-    {"source":"/pulse","destination":"/api/gateway?operation=pulse"},
-    {"source":"/relay","destination":"/api/gateway?operation=relay"},
-    {"source":"/media","destination":"/api/gateway?operation=media"},
-    {"source":"/ops/:operationName","destination":"/api/gateway?operation=ops/:operationName"},
-    {"source":"/api/:resource","destination":"/api/gateway?operation=api/:resource"}
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "regions": [
+    "iad1"
   ],
-  "headers":[{"source":"/(.*)","headers":[
-    {"key":"Referrer-Policy","value":"no-referrer"},
-    {"key":"X-Content-Type-Options","value":"nosniff"},
-    {"key":"X-Frame-Options","value":"DENY"},
-    {"key":"Permissions-Policy","value":"microphone=(), camera=()"}
-  ]}]
+  "outputDirectory": "public",
+  "functions": {
+    "api/gateway.js": {
+      "maxDuration": 180
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/health",
+      "destination": "/api/gateway?operation=health"
+    },
+    {
+      "source": "/voice",
+      "destination": "/api/gateway?operation=voice"
+    },
+    {
+      "source": "/voice/:action",
+      "destination": "/api/gateway?operation=voice/:action"
+    },
+    {
+      "source": "/pulse",
+      "destination": "/api/gateway?operation=pulse"
+    },
+    {
+      "source": "/relay",
+      "destination": "/api/gateway?operation=relay"
+    },
+    {
+      "source": "/media",
+      "destination": "/api/gateway?operation=media"
+    },
+    {
+      "source": "/ops/:operationName",
+      "destination": "/api/gateway?operation=ops/:operationName"
+    },
+    {
+      "source": "/api/:resource",
+      "destination": "/api/gateway?operation=api/:resource"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "microphone=(self), camera=()"
+        }
+      ]
+    },
+    {
+      "source": "/speech/:name*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, immutable"
+        }
+      ]
+    }
+  ]
 }

@@ -1,0 +1,212 @@
+[
+  {
+    "name": "welcome",
+    "text": "Welcome to Aura. How can I help? I can book a discovery call, take a message, or prepare a handoff.",
+    "seconds": 6.032292,
+    "sha256": "0cd3a2d30237c25c4702aa9f9cfa6f8b61564fec4f0e7aba890f3e27b963c638",
+    "original_wav": "14dd241f56a5929ca4f69bbe8e00d6c5d58b023c6b05f72bdc1894b45b02adb9"
+  },
+  {
+    "name": "ten",
+    "text": "I have a thirty minute discovery call at ten A M, Gulf time. Would you like to change the time, or shall I confirm?",
+    "seconds": 7.145792,
+    "sha256": "3cb24119bed61198cada6a07836d722605d2f7b8babdf8c33a6613b4f3a54eb8",
+    "original_wav": "839172939d0e461d5b6cc48922e128ec8c5b48a5376612769d0f9d71a717d63d"
+  },
+  {
+    "name": "eleven",
+    "text": "I have eleven A M, Gulf time. Shall I confirm this booking?",
+    "seconds": 3.913958,
+    "sha256": "50cac8839591bfbec9b9c24d48cbf17bc96757830237f811750c432f2ba080d5",
+    "original_wav": "16e07b6473a62fedeb9c386c387c7935b5de7abaad02dd385f3762ac4fcaa32e"
+  },
+  {
+    "name": "confirmed",
+    "text": "Your appointment is confirmed in this demo. Your booking reference is on screen.",
+    "seconds": 4.717083,
+    "sha256": "cdee7698462b868a7c2bd51f19465901f4e45b50d2234c53399c610a2c55c45c",
+    "original_wav": "3d2218d7e16d2561c8d275da7df9bf4601cafed1ddd90b7392ce923473e27698"
+  },
+  {
+    "name": "name",
+    "text": "What name should I use?",
+    "seconds": 1.547875,
+    "sha256": "e0597e425db70c6cb65e5032ac6f64fe6505f8b7683f8e076226999e25c43ec6",
+    "original_wav": "d4987436cff1c2d785320ffe33ad32913b95d47d96d91d873d9d9cde62550ea1"
+  },
+  {
+    "name": "when",
+    "text": "Which day and time work for you? You can book Sunday to Thursday, from nine to five, Gulf time.",
+    "seconds": 5.464,
+    "sha256": "0013cd060cbd22f9269d348b0e27f0c55ebc5cf396978eeecaec03e01f3ee109",
+    "original_wav": "4d05167832d62bf979e854991cb981909a832b0a80de17b45eaa67b5d62f8a37"
+  },
+  {
+    "name": "service",
+    "text": "What would you like to discuss? For example, A I agents, mobile games, or an interactive experience.",
+    "seconds": 6.09075,
+    "sha256": "6637087f9e8f0d7c393c60fcb57d5766c07894183bd7ce96004dcd9b26066d72",
+    "original_wav": "6f36ecc79abc7ee6656e397606c23e65129880f47695889f1a68f14a3186e160"
+  },
+  {
+    "name": "cancel",
+    "text": "I’ve cancelled that request. No new record was created.",
+    "seconds": 3.41675,
+    "sha256": "776f5e8e00b75177448838e4181814fc62a96b50d1eb937f9b066058a8634cc0",
+    "original_wav": "4ae0836046815a2fa6f63e13e0f019c5fd6f4467f8bee1b97c8f3c8974b32ad5"
+  },
+  {
+    "name": "readback",
+    "text": "Please check the day and time on your screen. Shall I confirm?",
+    "seconds": 3.529958,
+    "sha256": "572cbf901f280fd02c1341331dd00c3db72cf45c98b94df5caa6e767984b03ec",
+    "original_wav": "3bf5fc8d96816b2f784f7279e4fe3b908d77056f32f62f1a1405cc1cb5b09208"
+  },
+  {
+    "name": "hours",
+    "text": "The studio is open from nine A M to six P M, Sunday to Thursday, Gulf time. The last booking starts at five.",
+    "seconds": 7.862042,
+    "sha256": "a31646407d96039327c7ed1eb195b645136b32f00d1631c2fbd581306b8cbabc",
+    "original_wav": "4918e92c2de64ee6b32fc400f969f192afd3b622ef2e1900c8faf32cbbeb3caf"
+  },
+  {
+    "name": "handoff",
+    "text": "What should the team know about your request? I’ll prepare a handoff summary here.",
+    "seconds": 4.330583,
+    "sha256": "40357df1e0b0391e91144dbcacb2a44dd38acae3e52d0dc6e584defdb5e39566",
+    "original_wav": "603dac6dabb2e318151ba1f826c177b9cf6cada5bd3c7fb11440245e2172bfec"
+  },
+  {
+    "name": "message",
+    "text": "What message would you like to leave?",
+    "seconds": 2.003292,
+    "sha256": "ff96336224fb8c0eaf22b5edf7141a6702f2ae4eff4f8682d1cdec0e8d1202e6",
+    "original_wav": "f40f31b0e56d02ab011447412ca95aa12c35e1b5a7d03e9f7290e0e85ad41741"
+  },
+  {
+    "name": "confirm-message",
+    "text": "Please check your message. Shall I save it here in the demo?",
+    "seconds": 3.255583,
+    "sha256": "375e44c764a3ccc374b3148d6dde7ab75de7ce594a7d7a7b6b1bcf68d4bb1d7f",
+    "original_wav": "6b15ad41b70d8dfedb9597879971b787cf10b732eac3be23a77a52edd6d9da70"
+  },
+  {
+    "name": "saved",
+    "text": "I’ve saved that in this demo. You can download the record from the front desk.",
+    "seconds": 4.511583,
+    "sha256": "3f7c2e556e13019df85b7ac809249b195bbe3bb9ad1eb88c3def024ddf8da48f",
+    "original_wav": "fb3f209ed51ff087d4fb6dcd8b9aff14e88641b1628bbc29bf9b1546f0a875df"
+  },
+  {
+    "name": "help",
+    "text": "I can book a discovery call, take a message, or help with a handoff. What would you like me to do?",
+    "seconds": 5.641958,
+    "sha256": "1863b35021367101e21aebed710fbf21d6236bf48fde2592e8f2a6e983db83be",
+    "original_wav": "391c2c5bd63f8c4f1001d79acb22cb7730e0029d612e2ca5b969d7a52981db89"
+  },
+  {
+    "name": "updated",
+    "text": "I’ve updated the conversation. You can check the details on screen.",
+    "seconds": 4.115458,
+    "sha256": "57c944f4e961a992d6097af53db79ff82664c2d1960043073e418f7a7c628e7f",
+    "original_wav": "e6ce0c1f19a606236032fc4aaad1f45ea8f9206feb71b7267d83da25f50073d1"
+  },
+  {
+    "name": "confirmed-ten",
+    "text": "Confirmed in this demo for ten A M, Gulf time. Your reference is ready.",
+    "seconds": 4.661542,
+    "sha256": "3f327dc6cb40340b3e4b817abc5eb8c0e9f380ceb8914e8b80a9e0a4ddbd0824",
+    "original_wav": "f2584693e3e48e5617e3e7f2e7612497fc04c2a36abb2f5e6d3e8d95ef57ef6e"
+  },
+  {
+    "name": "confirmed-eleven",
+    "text": "Confirmed in this demo for eleven A M, Gulf time. Your reference is ready.",
+    "seconds": 4.911625,
+    "sha256": "e6f1bc9ddf48831e21d6161c62f7015d7ca41ca70cefbef17deb0e104ba91af0",
+    "original_wav": "e44436cc8373ee5b790b2eca002c241236fced400060349062dac577548d77c6"
+  },
+  {
+    "name": "revised-ten",
+    "text": "Changed to ten A M, Gulf time. Shall I confirm this booking?",
+    "seconds": 3.99275,
+    "sha256": "60d79a8598e0051efdeb5c124e822b3639dbe35bd3e8a0ed5e82850c0cbf07d7",
+    "original_wav": "bc3d2decdb8d7c9f5192aea6f9c3d06fbc09b962cfa9e2af26704406363eb015"
+  },
+  {
+    "name": "revised-eleven",
+    "text": "Changed to eleven A M, Gulf time. Shall I confirm this booking?",
+    "seconds": 4.276708,
+    "sha256": "147e2fc405546254550c5d34c8067e8fb01155f81abee6e6136b01918b0298b1",
+    "original_wav": "f7684e43eb3cddf953b014c770187c4b0a9b7743a9033ef0ebebf08d34227a58"
+  },
+  {
+    "name": "duplicate",
+    "text": "Your last record is already saved. I haven’t created another one.",
+    "seconds": 4.068458,
+    "sha256": "5697372450914999804314c7cdaef92883833fd924582c1a9c943f7bb0ecbee1",
+    "original_wav": "4ca81f4224d770073090fd22f8caae15dd1968233278ebf5e5508067f80c2a49"
+  },
+  {
+    "name": "location",
+    "text": "Our team is based in Dubai, in the United Arab Emirates, and works with clients worldwide.",
+    "seconds": 5.817875,
+    "sha256": "bcddf0b4253b4f6c956a4c415d7d80c95cf8eadc679244153910efed014ce27a",
+    "original_wav": "d874360c5ea52163b09fe96af155e3b5886378a76036b30c5a8ae5a56da73844"
+  },
+  {
+    "name": "pricing",
+    "text": "Pricing depends on scope. The team can give you a quote after a discovery call.",
+    "seconds": 4.76975,
+    "sha256": "c35d65157c56b48e53eb8ef9efe5ebba84de18d7ea59e78494f149b26f242ad5",
+    "original_wav": "e063049297bc25eaf0901d862280a619df5c113e62cfe7a98ef59b3458b40155"
+  },
+  {
+    "name": "status",
+    "text": "Which company or project is the update for?",
+    "seconds": 2.739042,
+    "sha256": "8e09d3c51a7cc2d7a60f05b601d3f6648fc842e0b06e38dcdcb3e915d816006d",
+    "original_wav": "1a7a3381eeb7e7cbbc2398201aca0006afef21bdd1b083692884e258fbdd6702"
+  },
+  {
+    "name": "services",
+    "text": "We work on game development, A I agents, automation, and immersive experiences. Would you like to book a discovery call?",
+    "seconds": 7.734625,
+    "sha256": "b279168403d392b77008409eec6faa57bd4a4e6d04f213fe01e61d7356d3bc0e",
+    "original_wav": "65b6dbea23c7e24ab40b0eee4cf3afe670262bea7e7dbb932beeac4d1aca55ef"
+  },
+  {
+    "name": "later",
+    "text": "That time is outside our booking hours. Please choose a time between nine A M and five P M, Gulf time.",
+    "seconds": 6.776708,
+    "sha256": "f58acd8841e48f1600618ea7a55420ca5777f4476355a94d307d1dab8003d38c",
+    "original_wav": "b382f81c986daf19df34ab0b5351fe962770a7ac4bf05c504c349c086f365948"
+  },
+  {
+    "name": "workdays",
+    "text": "Please choose a day from Sunday to Thursday, between nine and five, Gulf time.",
+    "seconds": 4.762458,
+    "sha256": "34e815d1df8f648ffeafa3ec47e4ae0bda0292927cd0d396a6ca4bdd41ddb2a6",
+    "original_wav": "c5117c94c13e8474aa4d698b3e26b12708c1415299fb799c5e25432c58762d5c"
+  },
+  {
+    "name": "bye",
+    "text": "Thanks for trying Aura Voice Front Desk. You can start another request whenever you like.",
+    "seconds": 5.0975,
+    "sha256": "6de764247100ba02b238905395f5b8f1419fd7ae8d4b6f78f30311ad5ea58476",
+    "original_wav": "7171750ed620f1e4dff2b00128160a8781626df47f2dc8c35b85da7f3cba2d2c"
+  },
+  {
+    "name": "decline",
+    "text": "I haven’t booked anything. Is there something else I can help you with?",
+    "seconds": 3.885958,
+    "sha256": "909032354c6a5a220b6e462283776263a65288e27ba8c711392429273c2df294",
+    "original_wav": "5fe4b8caaf34bf7c88a11f98fd5b5640b6d18a6fd5273ef09a1904a793ed6ae5"
+  },
+  {
+    "name": "unconfirmed",
+    "text": "Before I save the request, please confirm the details or tell me what to change.",
+    "seconds": 4.660083,
+    "sha256": "9ea2aa568960141c101123dcc6928fb8c87d19218198c4b4c040a69f8f98c9e6",
+    "original_wav": "3fc9c33c3d64b18486653c4fd5b947cbfb787b44bae6459656fb53ee68b586cd"
+  }
+]
