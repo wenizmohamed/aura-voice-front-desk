@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>AURA Voice Front Desk | Live operator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<style>
+*{box-sizing:border-box}body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#f7f4ed;color:#212521;font:26px/1.4 'Segoe UI',sans-serif}
+main{padding:42px 72px}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:22px}
+header{height:90px;border-bottom:2px solid #cdd3c9;padding-bottom:27px}.word{font-weight:650;font-size:36px;letter-spacing:-1.5px}.word i{display:inline-block;font:italic 40px/56px Georgia;background:#172d26;border-radius:50%;color:#fbecda;width:56px;text-align:center;margin-right:15px}
+tt,small,time{font:600 19px/1.25 Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+small{color:#526458}header .right{display:flex;align-items:center;gap:28px}
+#badge{background:#e8ede3;color:#1d684e;border-radius:80px;padding:13px 23px}#badge.on{background:#174934;color:#c8ffac}
+#duration{font:500 36px Consolas}h1{font:normal 63px/1.12 Georgia;letter-spacing:-3px;margin:0}h1 i{font-weight:400;color:#a94320}
+.title{padding:35px 0 31px}#ws{font-size:23px;color:#546354}.grid{display:grid;grid-template-columns:1.7fr 1fr;gap:32px;height:638px}
+article,aside{border-radius:28px;padding:33px 39px;overflow:hidden}article{border:1px solid #d7dacf;background:#fffdfa}
+h2{margin:0;font-weight:620;letter-spacing:-1px;font-size:32px}#feed{height:515px;overflow:hidden;position:relative;margin-top:12px}
+#stack{display:flex;flex-direction:column;justify-content:flex-start}#stack.full{justify-content:flex-end;min-height:100%}
+.entry{display:grid;grid-template-columns:166px 1fr;gap:14px;padding:21px 0 20px;border-top:1px solid #d9ded5;font-size:28px;line-height:1.34}
+.entry .who{font:600 20px/1.4 Consolas;color:#1d7453;text-transform:uppercase;margin-top:4px}
+.entry time{display:block;font-size:17px;color:#70796f;margin-top:6px}
+.entry.agent .who{color:#8f4529}.entry.interrupt{padding:14px;border-radius:12px;color:#9a3610;background:#ffead7;font-weight:600;font-size:24px}
+.entry.interrupt .who{color:#a94221}.entry.interrupt time{color:#914e2d}
+aside{background:#162e28;color:#faf8f1;box-shadow:0 12px 24px #20372914}aside small{color:#b9ccc4}aside .row{margin-bottom:19px}
+aside .state{font:600 19px Consolas;background:#29473c;border-radius:40px;color:#d8ffad;padding:10px 17px}
+#time{margin:15px 0 0;font:normal 63px/1 Georgia;letter-spacing:-2px;color:#e3ffc4}
+#prior{font-size:23px;color:#c9dbd3;margin:11px 0 17px;min-height:33px}#facts{padding-top:8px}
+.fact{display:grid;grid-template-columns:1fr auto;align-items:center;border-top:1px solid #456155;height:63px}
+.fact b{font:550 25px Consolas}.fact span{color:#d0e2d8;font-size:23px}.fact b.active{color:#d6ffa1}
+
+#statusText{color:#d6e8df;font:21px/1.32 'Segoe UI';margin-top:20px}
+footer{height:89px;margin-top:29px;border-top:1px solid #bfc7bd;color:#46574b}#clockbar{height:5px;width:0;background:#b54a24}
+#pulse{display:flex;gap:7px;align-items:center;height:48px}#pulse i{display:block;height:6px;width:5px;border-radius:6px;background:#b55229;animation:tempo 1.35s ease-in-out infinite alternate}
+@keyframes tempo{0%{transform:scaleY(1)}100%{transform:scaleY(5)}}
+#test{display:none;position:fixed;top:4px;left:0;width:100%;background:#9a3b17;color:white;text-align:center;font:700 22px Consolas;letter-spacing:2px;padding:5px}#test.open{display:block}
+#case{font-size:21px;color:#536455}
+</style>
+<main>
+<header><div class="word"><i>A</i>AURA Voice Front Desk</div><div class="right"><small>Operator view &nbsp; / &nbsp; Dubai</small><tt id="badge">Standby</tt><strong id="duration">00:00.0</strong></div></header>
+<div class="title row"><h1>One call. <i>One appointment.</i></h1><div id="ws">Twilio Voice &nbsp; / &nbsp; ConversationRelay</div></div>
+<div class="grid"><article><div class="row"><h2>Call transcript</h2><small id="mode">Waiting for a caller</small></div><div id="feed"><div id="stack"></div></div></article>
+<aside><div class="row"><h2>Booking record</h2><span id="stage" class="state">Waiting</span></div>
+<small>Discovery call &nbsp; / &nbsp; Gulf Time</small><div id="time">No slot yet</div><div id="prior">A booking needs explicit approval.</div>
+<div id="facts">
+<div class="fact"><span>Barge-ins</span><b id="count">0</b></div>
+<div class="fact"><span>Bookings</span><b id="bookings">0</b></div>
+<div class="fact"><span>Reference</span><b id="ref">Pending</b></div>
+<div class="fact"><span>SMS receipt</span><b id="sms">No message</b></div></div>
+<div id="statusText">The caller controls whether the desk sends a confirmation.</div>
+</aside></div>
+<footer><small id="source">Secure session &nbsp; / &nbsp; Incoming only</small><div id="pulse"></div><span id="case">Private operator feed</span></footer>
+<div id="clockbar"></div></main><div id="test">OFFLINE PIPELINE TEST &nbsp; / &nbsp; SYNTHETIC INPUT &nbsp; / &nbsp; NO CARRIER TRAFFIC</div>
+<script>
+const $=s=>document.getElementById(s),txt=(id,t)=>{$(id).textContent=t}
+let state={},lastSig='',delta=0
+const elapsed=v=>String(Math.floor(v/60)).padStart(2,'0')+':'+String(Math.floor(v%60)).padStart(2,'0')
+for(let i=0;i<18;i++){let e=document.createElement('i');e.style.animationDelay=(-i*.125)+'s';$('pulse').append(e)}
+function tick(){
+ const s=state.started?Math.max(0,((state.ended||Date.now()+delta)-state.started)/1000):0
+ txt('duration',elapsed(s)+'.'+Math.floor((s%1)*10));$('clockbar').style.width=(100*Math.min(1,s/45))+'%'
+ requestAnimationFrame(tick)
+}
+function updateSession(x){
+ state=x;delta=x.delta||0
+ $('test').className=x.test?'open':''
+ txt('badge',x.ended?'Call ended':x.connected?'Connected':x.started?'Incoming call':'Standby');$('badge').className=x.started&&!x.ended?'on':''
+ txt('mode',x.connected?'WebSocket transcript':x.started?'Voice webhook':'Waiting for a caller')
+ const entries=(x.events||[]).filter(e=>['caller','agent','interrupt'].includes(e.type))
+ const key=JSON.stringify([x.started,x.connected,entries])
+ if(key!==lastSig){
+  lastSig=key
+  const stack=$('stack');stack.className='';stack.replaceChildren()
+  const row=(type,line,ms)=>{
+   const el=document.createElement('div');el.className='entry '+type
+   const who=document.createElement('div');who.className='who';who.textContent=type==='caller'?'Caller':type==='agent'?'Front desk':type==='interrupt'?'Barge-in':'Twilio'
+   const at=document.createElement('time');at.textContent=elapsed(Math.max(0,ms)/1000);who.append(at)
+   const t=document.createElement('div');t.textContent=line;el.append(who,t);stack.append(el)
+  }
+  if(x.started && x.connected) row('agent','AURA Voice Front Desk. This call is being recorded. How can I help?',0)
+  else row('system','The desk will display the approved incoming call here.',0)
+  entries.forEach((e,i)=>{
+    let sentence=e.text||''
+    if(e.type==='interrupt')sentence='Caller interrupted the readback.'
+    if(e.type==='agent'&&entries[i+1]?.type==='interrupt'&&entries[i+1].text)sentence=entries[i+1].text.trim()+'…'
+    row(e.type,sentence,e.at-x.started)
+  })
+  while(stack.children.length>1 && stack.scrollHeight>$('feed').clientHeight)stack.firstElementChild.remove()
+  if(entries.length>3)stack.className='full'
+ }
+ const booked=!!x.booking
+ txt('stage',booked?'Confirmed':x.corrected?'Revised':x.firstTen?'Proposed':'Listening')
+ txt('time',booked?x.booking.time+' AM':x.corrected?'11:00 AM':x.firstTen?'10:00 AM':'No slot yet')
+ txt('prior',booked?x.booking.date+'   /   30 minutes':x.corrected?'Replaces 10:00 AM. Awaiting consent.':x.firstTen?'Checking with the caller.':'A booking needs explicit approval.')
+ txt('count',x.interruptions||0);txt('bookings',x.actions||0);txt('ref',x.booking?.ref||'Pending')
+ let sms=x.sms?.status||'idle'
+ txt('sms',sms==='idle'?'No message':sms[0].toUpperCase()+sms.slice(1))
+ $('sms').className=sms==='delivered'?'active':''
+ txt('statusText',sms==='delivered'?'Twilio confirmed delivery. Message ending '+x.sms.tail+'.':sms==='failed'||sms==='undelivered'?'Delivery was unsuccessful. No automatic retry.':sms==='idle'?'The caller controls whether the desk sends a confirmation.':'One confirmation requested. Awaiting the carrier receipt.')
+ txt('case',x.connected?'Call linked to transcript':'Private operator feed')
+}
+window.updateSession=updateSession;updateSession({});tick()
+</script></html>

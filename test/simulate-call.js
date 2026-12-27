@@ -122,7 +122,7 @@ class SimulatedCaller {
     // 3. dashboard
     const dash = await (await fetch(`${base}/`)).text();
     check('GET / serves the operator dashboard', () => {
-      assert.ok(dash.includes('BERWAQA Voice Front Desk'), 'dashboard title missing');
+      assert.ok(dash.includes('AURA Voice Front Desk'), 'dashboard title missing');
       assert.ok(dash.includes('/api/state'), 'dashboard does not poll the state API');
     });
 
@@ -138,7 +138,7 @@ class SimulatedCaller {
       assert.ok(/day|time/i.test(reply), `unexpected reply: ${reply}`);
     });
     caller.interrupt(); // barge-in must not break the session
-    // Sunday is always inside BERWAQA's Sunday-Thursday working week,
+    // Sunday is always inside AURA's Sunday-Thursday working week,
     // whatever date this test happens to run on.
     reply = await caller.say('Sunday at 10 am');
     check('booking flow reads back a confirmation summary', () => {

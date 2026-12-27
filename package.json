@@ -1,19 +1,22 @@
 {
-  "name": "berwaqa-voice-front-desk",
-  "version": "1.0.0",
-  "description": "BERWAQA Voice Front Desk: a real-time AI voice receptionist built on Twilio Conversation Relay. Answers calls, qualifies enquiries, books discovery calls, takes messages, and hands off to a human with a written summary.",
+  "name": "aura-voice-front-desk",
+  "version": "1.1.0",
+  "description": "AURA Voice Front Desk, an inbound business receptionist with ConversationRelay, booking corrections, one-shot SMS and human handoff.",
   "license": "MIT",
   "type": "commonjs",
   "main": "src/server.js",
   "scripts": {
-    "start": "node src/server.js",
-    "test": "node test/simulate-call.js"
+    "start": "node src/live.js",
+    "test": "node test/simulate-call.js && node --test test/live.test.js test/hosted.test.js"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "dependencies": {
+    "@vercel/blob": "3.0.1",
+    "@vercel/functions": "4.0.8",
     "express": "^4.19.2",
+    "twilio": "6.4.1",
     "ws": "^8.17.1"
   }
 }

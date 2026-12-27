@@ -13,7 +13,7 @@ const config = {
   port: Number(process.env.PORT || 3000),
 
   // Public base URL Twilio can reach (no trailing slash), e.g.
-  // https://abcd-1234.ngrok-free.app or https://voice.berwaqa.com
+  // https://abcd-1234.ngrok-free.app or https://voice.example.org
   // When empty, the server derives it from the incoming request headers,
   // which works behind ngrok/Railway/Render style proxies.
   publicBaseUrl: (process.env.PUBLIC_BASE_URL || '').replace(/\/+$/, ''),
@@ -32,8 +32,8 @@ const config = {
   },
 
   // Only needed for the judge-triggered outbound call endpoint
-  // (POST /api/trigger-call) and for real deployments. Inbound calls do not
-  // need these in code: Twilio points at the webhook URLs directly.
+  // (POST /api/trigger-call) and for real deployments. Authenticated voice webhooks also
+  // need them for signature validation.
   twilio: {
     accountSid: process.env.TWILIO_ACCOUNT_SID || '',
     authToken: process.env.TWILIO_AUTH_TOKEN || '',

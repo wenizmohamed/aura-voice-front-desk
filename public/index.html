@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AURA Voice Front Desk | Service console</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f4ed;color:#212521;font:17px/1.5 'Segoe UI',sans-serif}
+main{max-width:1380px;padding:0 clamp(20px,4vw,72px) 50px;margin:auto}.line,header,footer,.row,nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+header{padding:28px 0;border-bottom:1px solid #d9dad2}nav{gap:28px}.brand{font-size:22px;font-weight:650;letter-spacing:-1px}.logo{border-radius:50%;background:#172d26;color:#fbecda;font:italic 31px Georgia;display:inline-block;width:40px;line-height:40px;text-align:center;margin-right:12px}
+a{color:inherit;text-underline-offset:5px}header a{font-size:15px;font-weight:600}
+.kicker,small,.code,button{font:600 14px/1.3 Consolas,monospace;text-transform:uppercase;letter-spacing:.09em;color:#51635b}
+.kicker{color:#a94320}h1{font:normal clamp(50px,6.2vw,87px)/1 Georgia;letter-spacing:-.058em;margin:18px 0 21px}h1 i{font-weight:400;color:#aa4826}p,h2{margin:0}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:6%;margin:54px 0 43px}
+.hero p{font-size:20px;max-width:600px;color:#505951}.monitor{background:#162e28;color:#eff7ef;padding:28px 32px;border-radius:22px;box-shadow:0 10px 26px #16362a15}
+.monitor small{color:#bed3c8}.monitor strong{font:500 15px Consolas;color:#dcffac}#wave{display:block;width:100%;height:120px;margin:8px 0}
+.rule{height:1px;background:#d5dbd4}.service{padding:14px 0}.row{border-bottom:1px solid #d4d8cf;padding:24px 0;display:grid;grid-template-columns:38px 1fr 1.45fr auto;column-gap:18px}
+.row b{font-size:22px;font-weight:630;letter-spacing:-.6px}.row p{color:#525a55}.pill{font:600 15px Consolas;color:#176746;padding:9px 14px;background:#e0eee1;border-radius:8px;display:inline-block}
+.hold{color:#9f451b;background:#f8e5d0}.pill::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:9px;vertical-align:2px}
+section h2{font:normal 34px Georgia;letter-spacing:-1.3px;margin:6px 0}
+button{cursor:pointer;border:1px solid #bdc9bd;color:#294f3e;padding:12px 18px;background:transparent;border-radius:36px;font-size:13px}button:hover{background:#e6eee3}
+#detail{font-size:14px;color:#5c675e}footer{font-size:14px;color:#576258;padding-top:25px}a:focus-visible,button:focus-visible{outline:3px solid #bd5521}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:26px;margin:32px 0}.row{grid-template-columns:28px 1fr;gap:5px 10px}.row p,.row .pill{grid-column:2}.row .pill{justify-self:start;margin-top:10px}.monitor{padding:20px}nav{gap:18px}.hero p{font-size:17px}#wave{height:90px}header{padding:20px 0}.brand{font-size:20px}.row b{font-size:20px}.monitor .line{gap:6px}.monitor small{font-size:12px}h1{font-size:51px}}
+</style></head><body>
+<main><header><div class="brand"><span class="logo">A</span>AURA Voice Front Desk</div>
+<nav><a href="/voice">Voice webhook</a><a href="/health">Service health</a></nav></header>
+<section class="hero"><div><span class="kicker">Twilio Voice AI &nbsp; / &nbsp; Track 1</span>
+<h1>One call.<br><i>One appointment.</i></h1>
+<p>Callers can correct a booking mid-sentence. The desk reads the change back, waits for approval and records a single appointment.</p></div>
+<div class="monitor"><div class="line"><small>Transport monitor</small><strong id="ws">Connecting</strong></div>
+<canvas id="wave" aria-label="Connection signal"></canvas><div class="line"><small>WebSocket heartbeat</small><strong id="beats">Awaiting pulse</strong></div></div></section>
+<div class="line"><h2>Service status</h2><button type="button" id="check">Check again</button></div><div class="rule"></div>
+<section class="service">
+<div class="row"><small>01</small><b>Voice routing</b><p>Twilio reads the call instructions from the HTTPS voice webhook.</p><span class="pill" id="hook">Checking</span></div>
+<div class="row"><small>02</small><b>Real-time connection</b><p>The relay accepts authenticated Twilio connections. The public monitor only receives a heartbeat.</p><span class="pill" id="socket">Checking</span></div>
+<div class="row"><small>03</small><b>Incoming line</b><p id="lineText">An assigned number and a connected webhook are required to receive calls.</p><span class="pill hold" id="line">Checking</span></div>
+</section><div id="detail" aria-live="polite"></div>
+<footer><span>Dubai, UAE &nbsp; / &nbsp; Gulf Standard Time</span><span>Caller transcripts and recordings stay private.</span></footer></main>
+<script>
+const $=s=>document.getElementById(s)
+let socket,count=0,checkAt=0,last=0
+function badge(id,text,ok){$(id).textContent=text;$(id).className=ok?'pill':'pill hold'}
+async function refresh(){
+ try{
+  const [health,hook]=await Promise.all([fetch('/health',{cache:'no-store'}).then(r=>r.json()),fetch('/voice',{cache:'no-store'}).then(r=>r.text())])
+  const ok=health.ok===true && hook.includes('ConversationRelay') && hook.includes('wss://'+location.host+'/relay')
+  badge('hook',ok?'TwiML available':'Check configuration',ok)
+  badge('line',health.inboundConfigured?'Line configured':'Setup required',health.inboundConfigured)
+  $('lineText').textContent=health.inboundConfigured?'A line is configured. The operator checks its carrier route before each recording.':'The service is online. An assigned number and a voice webhook are still required.'
+  $('detail').textContent='Last service check at '+new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Dubai'})+' GST'
+ }catch{badge('hook','Unavailable',false);badge('line','Unknown',false)}
+}
+function connect(){
+ if(socket&&socket.readyState<2)return
+ socket=new WebSocket((location.protocol==='https:'?'wss:':'ws:')+'//'+location.host+'/pulse')
+ socket.onmessage=e=>{const data=JSON.parse(e.data);last=performance.now()
+ $('ws').textContent=location.protocol==='https:'?'WSS connected':'Socket connected'
+ badge('socket','Socket online',true)
+ if(data.event==='pulse')count++
+ $('beats').textContent=count?'Pulse '+String(count).padStart(3,'0'):'Channel open'
+ }
+ socket.onclose=()=>{$('ws').textContent='Offline';badge('socket','Check socket',false);setTimeout(connect,4500)}
+}
+const cvs=$('wave'),ctx=cvs.getContext('2d')
+function signal(t){
+ const scale=Math.max(1,window.devicePixelRatio||1),w=cvs.clientWidth,h=cvs.clientHeight
+ if(cvs.width!==Math.round(w*scale)||cvs.height!==Math.round(h*scale)){cvs.width=Math.round(w*scale);cvs.height=Math.round(h*scale)}
+ ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,w,h)
+ const pulse=last?Math.max(0,1-(t-last)/3400):0
+ for(let x=0;x<w;x+=7){
+ let d=x/w,s=Math.sin(Math.PI*d),v=1.6+s*s*(7+8*Math.sin(t/460-10*d)+22*pulse*(1+Math.sin(20*d-t/285)))
+ ctx.fillStyle=d>.57?'#dbffa9':'#75d2ae';ctx.fillRect(x,h/2-v,3,v*2)}
+ requestAnimationFrame(signal)
+}
+$('check').onclick=()=>{refresh();connect()};refresh();connect();requestAnimationFrame(signal)
+</script></body></html>

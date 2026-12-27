@@ -112,6 +112,13 @@ function extractDay(text) {
 }
 
 function extractTime(text) {
+  text = String(text).toLowerCase()
+    .replace(/\bten\b/g, '10').replace(/\beleven\b/g, '11')
+    .replace(/\b([ap])\.?\s*m\.?/g, '$1m').replace(/\bo['’]?clock\b/g, '');
+  // A partial prompt is ignored by the relay. Parse the final spoken hour.
+  const bare = text.match(/(?:\bat\b|\bmake it\b|\bchange (?:that|it) to\b|\binstead\b|^)\s*(10|11)(?=\s*(?:instead|please|on|[.?!,]|$))/);
+  if (bare && !/\b(?:am|pm)\b/.test(text)) return { h: Number(bare[1]), min: 0 };
+
   let m = text.match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/);
   if (m) {
     let h = Number(m[1]) % 12;
@@ -196,12 +203,12 @@ class DemoBrain {
     }
     if (HANDOFF_WORDS.some((w) => text.includes(w)) && state.stage !== 'handoff_reason') {
       state.stage = 'handoff_reason';
-      out = { text: 'Of course. So the right person calls you back with the full picture, what is it about, in a sentence or two?' };
+      out = { text: 'Of course. What is it about, in a sentence or two?' };
       state.lastReply = out.text;
       return out;
     }
     if (/^(bye|goodbye|that'?s all|thanks,? bye|thank you,? bye)\b/.test(text) && state.stage === 'intent') {
-      out = { text: 'Thank you for calling BERWAQA. We look forward to speaking again. Goodbye.', endCall: true };
+      out = { text: 'Thank you for calling AURA Voice Front Desk. We look forward to speaking again. Goodbye.', endCall: true };
       state.lastReply = out.text;
       return out;
     }
@@ -259,9 +266,9 @@ class DemoBrain {
         return { text: `${faq.answer} Would you like me to book a short discovery call so the team can go through your project properly?` };
       }
     }
-    if (/\b(services|what do you do|what does berwaqa do|offer|help with)\b/.test(text)) {
+    if (/\b(services|what do you do|what does aura do|offer|help with)\b/.test(text)) {
       const list = business.services.map((s) => s.label).join(', ');
-      return { text: `BERWAQA works across ${list}. ${business.tagline} Would you like to book a discovery call about one of these?` };
+      return { text: `Our team works across ${list}. ${business.tagline} Would you like to book a discovery call about one of these?` };
     }
     if (/^(hi|hello|hey|salaam|good morning|good afternoon)\b/.test(text) && text.length < 30) {
       return { text: 'Hello! I can book a discovery call, take a message, explain our services, or connect you with the team. What would you like to do?' };
@@ -320,7 +327,7 @@ class DemoBrain {
     state.stage = 'booking_confirm';
     state.pendingField = null;
     return {
-      text: `Let me confirm: a 30-minute discovery call about ${s.service.label}, for ${s.callerName}, on ${dateLabel(s.day)} at ${timeLabel(s.time)} Gulf Time. Shall I book it?`,
+      text: `Let me confirm. ${s.callerName}, a 30-minute call about ${s.service.label} on ${dateLabel(s.day)} at ${timeLabel(s.time)} Gulf Time. Shall I book it?`,
     };
   }
 
@@ -330,13 +337,17 @@ class DemoBrain {
     // Allow corrections at the confirmation step.
     const newTime = extractTime(text);
     const newDay = extractDay(text);
-    if (newDay || (newTime && !isYes(text))) {
+    if (newDay || (newTime && (!isYes(text) || newTime.h !== s.time.h || newTime.min !== s.time.min))) {
       if (newDay) s.day = newDay;
       if (newTime) s.time = newTime;
       state.stage = 'booking';
-      return this._bookingStep(session, '', '');
+      const next = this._bookingStep(session, '', '');
+      if (newTime && !newDay && state.stage === 'booking_confirm') {
+        return { text: timeLabel(s.time) + ' Gulf Time. Shall I book it?' };
+      }
+      return next;
     }
-    if (isYes(text)) {
+    if (isYes(text) && !/\b(?:do not book|don't book|cancel|never mind|no,? don't)\b/.test(text)) {
       const summary = `Discovery call about ${s.service.label} with ${s.callerName} on ${dateLabel(s.day)} at ${timeLabel(s.time)} (Asia/Dubai)`;
       const action = this.store.addAction(session.callSid, 'booking', summary, {
         callerName: s.callerName,
@@ -346,10 +357,24 @@ class DemoBrain {
         timezone: business.timezone,
         callerPhone: session.from,
       });
+      // Prepare a local preview only on an explicit, unambiguous opt-in.
+      // The booking and carrier delivery are separate events.
+      const optedIn = /\b(text me|send me (?:a |an |the )?(?:text|sms))\b/i.test(text)
+        && !/\b(no|not|never|don't|dont|without|stop|cancel)\b/i.test(text);
+      if (optedIn && action && !session.carrierCapture) {
+        const body = 'AURA Voice Front Desk | ' + action.ref + ' | ' + action.data.date +
+          ' at ' + action.data.time + ' GST. Discovery call, 30 minutes.';
+        this.store.addAction(session.callSid, 'sms_preview', body, {
+          bookingRef: action.ref, consent: 'explicit', delivery: 'not sent'
+        });
+      }
       state.stage = 'intent';
       state.slots = { callerName: s.callerName };
       return {
-        text: `Booked. Your reference is ${action.ref}. ${summary}. The team will confirm by email and send a calendar invite. Is there anything else I can do for you?`,
+        smsOptIn: optedIn,
+        bookingRef: action.ref,
+        text: 'Booked for ' + timeLabel(s.time) + ' Gulf Time. Your reference is ' + action.ref + '.'
+          + (optedIn && !session.carrierCapture ? ' The text is prepared but has not been sent.' : ''),
       };
     }
     if (isNo(text)) {
@@ -409,7 +434,7 @@ class DemoBrain {
     });
     state.stage = 'intent';
     return {
-      text: `Thank you. I have passed this to the team with reference ${action.ref}, together with a summary of our conversation, and they will call you back on this number. Anything else before I let you go?`,
+      text: 'I have recorded your request and a summary for the team. Your reference is ' + action.ref + '.',
       handoff: { ref: action.ref, reason, summary, callbackNumber: session.from },
     };
   }

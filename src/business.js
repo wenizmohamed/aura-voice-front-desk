@@ -1,23 +1,21 @@
 'use strict';
 
 // The business this front desk works for. This is real configuration, not
-// sample data: BERWAQA Gaming Development Services - L.L.C, Dubai.
+// sample data. Supply the operator identity independently of the product brand.
 // To run the same agent for another business, replace this profile.
 
 const business = {
-  name: 'BERWAQA',
-  legalName: 'BERWAQA Gaming Development Services - L.L.C',
+  name: 'AURA Voice Front Desk',
+  legalName: process.env.BUSINESS_LEGAL_NAME || '',
   tagline: 'Game development, AI agents and interactive experiences, built in Dubai.',
   city: 'Dubai, United Arab Emirates',
   timezone: 'Asia/Dubai',
   hours: 'Sunday to Thursday, 9:00 AM to 6:00 PM Gulf Time. The voice desk answers 24/7.',
-  email: 'hello@berwaqa.com',
-  website: 'berwaqa.com',
+  email: process.env.BUSINESS_EMAIL || '',
+  website: 'aihubz.me',
 
   greeting:
-    'Hello, and thank you for calling BERWAQA. I am the studio\'s virtual front desk. ' +
-    'I can book you a discovery call with the team, take a message, tell you about our services, ' +
-    'or connect you with a person. How can I help you today?',
+    'Welcome to AURA Voice Front Desk. I can book a discovery call or take a message. How can I help today?',
 
   services: [
     {
@@ -66,7 +64,7 @@ const business = {
     },
     {
       keywords: ['where', 'located', 'location', 'dubai', 'address'],
-      answer: 'BERWAQA is based in Dubai, in the United Arab Emirates, and works with clients worldwide.',
+      answer: 'Our team is based in Dubai, in the United Arab Emirates, and works with clients worldwide.',
     },
     {
       keywords: ['hours', 'open', 'working hours', 'when are you'],

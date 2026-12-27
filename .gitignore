@@ -3,3 +3,11 @@ node_modules/
 data/*.jsonl
 npm-debug.log*
 .DS_Store
+.vercel
+.env*
+!.env.example
+recordings/
+artifacts/
+*.webm
+*.wav
+*.mp4

@@ -1,0 +1,16 @@
+.env
+.env.*
+.git
+node_modules
+test/
+data/
+public/dashboard.html
+public/operator.html
+*.log
+*.md
+*.jsonl
+*.wav
+*.mp4
+*.cmd
+*.py
+*.webm

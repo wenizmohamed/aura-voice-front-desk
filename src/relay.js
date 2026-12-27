@@ -25,9 +25,10 @@ function sendText(ws, text) {
   });
 }
 
-function attachRelay(wss, brains) {
+function attachRelay(wss, brains, hooks = null) {
   wss.on('connection', (ws) => {
     let session = null;
+    let admitted = null;
 
     const ensureSession = (seed) => {
       if (session) return session;
@@ -42,6 +43,7 @@ function attachRelay(wss, brains) {
       call.brain = brains.primary.name;
       session = {
         callSid,
+        carrierCapture: !!admitted?.capture,
         from: call.from,
         to: call.to,
         turns: call.turns,
@@ -62,6 +64,11 @@ function attachRelay(wss, brains) {
       }
 
       try {
+        if (hooks) {
+          if (msg.type === 'setup') {
+            if (session || !(admitted=hooks.allow(ws,msg))) { ws.close(1008,'Unmatched call'); return; }
+          } else if (!session) { ws.close(1008,'Setup required'); return; }
+        }
         switch (msg.type) {
           case 'setup': {
             ensureSession(msg);
@@ -77,6 +84,7 @@ function attachRelay(wss, brains) {
             if (msg.last === false) break;
             const callerText = (msg.voicePrompt || '').trim();
             store.addTurn(session.callSid, 'caller', callerText);
+            if (hooks) hooks.notify(session.callSid,'caller',callerText);
 
             let result;
             try {
@@ -85,7 +93,7 @@ function attachRelay(wss, brains) {
             } catch (err) {
               // Never leave a live caller in silence: the deterministic
               // brain answers this turn and the rest of the call.
-              console.error(`[relay] primary brain failed (${err.message}); switching to demo fallback`);
+              console.error('[relay] Using the deterministic fallback.');
               session.usingFallback = true;
               const call = store.getCall(session.callSid);
               if (call) call.brain = 'demo (fallback)';
@@ -96,7 +104,11 @@ function attachRelay(wss, brains) {
               session.fallbackState = session.fallbackState; // state mutated in place
             }
 
+            if(hooks && session.carrierCapture && result.bookingRef) {
+              void hooks.booked(session.callSid,result,callerText).catch(()=>{});
+            }
             store.addTurn(session.callSid, 'agent', result.text);
+            if(hooks)hooks.notify(session.callSid,'agent',result.text);
             sendText(ws, result.text);
 
             if (result.handoff) {
@@ -116,6 +128,7 @@ function attachRelay(wss, brains) {
           case 'interrupt': {
             if (session) {
               store.addInterruption(session.callSid);
+            if (hooks) hooks.notify(session.callSid,'interrupt',msg.utteranceUntilInterrupt||'');
               store.addTurn(session.callSid, 'system',
                 `Caller interrupted the agent (heard up to: "${msg.utteranceUntilInterrupt || ''}")`);
             }
@@ -141,7 +154,7 @@ function attachRelay(wss, brains) {
 
           case 'error': {
             if (session) store.addTurn(session.callSid, 'system', `Twilio error: ${msg.description || 'unknown'}`);
-            console.error('[relay] twilio error:', msg.description);
+            console.error('[relay] Twilio reported a session error.');
             break;
           }
 
@@ -149,7 +162,7 @@ function attachRelay(wss, brains) {
             break;
         }
       } catch (err) {
-        console.error('[relay] message handling failed:', err);
+        console.error('[relay] message handler failed.');
         try {
           sendText(ws, 'Sorry, I had a brief technical hiccup. Could you say that once more?');
         } catch { /* socket already gone */ }
@@ -160,7 +173,7 @@ function attachRelay(wss, brains) {
       if (session) store.endCall(session.callSid, 'ended');
     });
     ws.on('error', (err) => {
-      console.error('[relay] websocket error:', err.message);
+      console.error('[relay] WebSocket error.');
       if (session) store.endCall(session.callSid, 'error');
     });
   });

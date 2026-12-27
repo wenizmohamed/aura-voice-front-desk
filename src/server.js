@@ -18,7 +18,7 @@ function createApp() {
   app.use(express.json());
 
   app.get('/health', (req, res) => {
-    res.json({ ok: true, service: 'berwaqa-voice-front-desk', time: new Date().toISOString() });
+    res.json({ ok: true, service: 'aura-voice-front-desk', time: new Date().toISOString() });
   });
 
   // Twilio voice webhook (inbound calls). Twilio POSTs here when the number
@@ -86,7 +86,7 @@ function start(port) {
   return new Promise((resolve) => {
     server.listen(listenPort, () => {
       const actual = server.address().port;
-      console.log(`[server] BERWAQA Voice Front Desk listening on http://localhost:${actual}`);
+      console.log(`[server] AURA Voice Front Desk listening on http://localhost:${actual}`);
       console.log(`[server] voice webhook: POST /voice | relay websocket: /relay | dashboard: /`);
       resolve({ server, wss, port: actual });
     });

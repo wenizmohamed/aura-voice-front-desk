@@ -17,7 +17,7 @@ const TOOLS = [
     type: 'function',
     function: {
       name: 'book_discovery_call',
-      description: 'Book a 30-minute discovery call with the BERWAQA team. Only call after the caller has confirmed the read-back summary.',
+      description: 'Book a 30-minute discovery call with the AURA team. Only call after the caller has confirmed the read-back summary.',
       parameters: {
         type: 'object',
         properties: {
