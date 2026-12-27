@@ -1,5 +1,7 @@
 # Recording one incoming call
 
+For an eligible dedicated number, Connect_existing_line.cmd provides an attended setup and verifies the POST endpoint on readback. It makes no change until the operator selects a line and explicitly confirms the route.
+
 The Windows launcher is record_live_twilio_call.cmd. It checks the account and webhook before arming the operator view. It cannot place an outbound call. On first use the operator supplies the mobile they will dial from. The caller must be the person who has agreed to record the call.
 
 ## The live exchange
